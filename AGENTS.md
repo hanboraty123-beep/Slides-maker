@@ -28,6 +28,7 @@ Read [`SKILL.md`](./SKILL.md) in full before generating slides or modifying the 
      - **With page-by-page Markdown (`Page 1`, `Page 2`, ...):** Follow the user's Markdown page structure instead of reorganizing their pages.
 - **No Light/Dark (`background_mode`) Switching:** Removed intentionally to keep styles clean and authentic. Every style uses its own native canvas and surface palette.
 - **Clean Chrome Default:** `chrome=none` by default. Never print internal style names or layout IDs on slides. Only add footer text when the user provides real sources/citations/footnotes or explicitly asks for page numbers.
+- **Inline Chat Preview (HTML Decks):** Whenever delivering HTML slides in Antigravity, follow [`references/chat-preview-widget.md`](./references/chat-preview-widget.md) to write a self-contained `deck_preview.html` artifact (`<iframe srcdoc>` + responsive 16:9 `ResizeObserver` scaling + single compact Prev/Next/dots bar) and embed it directly in chat via `<agent-embed>`.
 - **Anti-AI Craft:** Every style and slide must obey [`research/avoid-ai-design/why-designs-look-like-ai.md`](./research/avoid-ai-design/why-designs-look-like-ai.md) and [`styles/README.md`](./styles/README.md) (no reflexive hairline dividers, no generic card kits, no SaaS gradient/glassmorphism defaults, no forced paper grain on flat/institutional styles).
 
 ---
@@ -71,12 +72,12 @@ Defined in [`references/presentation-structure-selector.md`](./references/presen
 | `SKILL.md` | Canonical skill definition, 3-step workflow, inputs, HTML rules, and quality checks |
 | `AGENTS.md` | **This file** — project memory, workspace map, active inventory, and mandatory maintenance rules |
 | `README.md` | Human-facing repository overview, commands, and style gallery |
-| `references/` | All modular skill references: `theme-selector.md`, `style-selector.md`, `presentation-structure-selector.md`, `layout-prototypes.md`, `presentation-layout-rules.md`, `safe-zone.md`, `geometry-preserve.md`, `html-review-checklist.md`, `presentation-quality-rubric.md`, `deck-markdown-template.md` |
+| `references/` | All modular skill references: `theme-selector.md`, `style-selector.md`, `presentation-structure-selector.md`, `layout-prototypes.md`, `presentation-layout-rules.md`, `safe-zone.md`, `geometry-preserve.md`, `html-review-checklist.md`, `presentation-quality-rubric.md`, `deck-markdown-template.md`, `chat-preview-widget.md` |
 | `styles/` | Theme folders containing human-facing style design specs — currently `styles/General/<style-name>.md` (10 styles) — bundled preview visuals (`styles/General/previews/gallery_widget.html`, `gallery.jpg`, and `<style-name>.jpg`), plus `styles/README.md` authoring rules |
 | `research/` | Anti-AI design principles (`research/avoid-ai-design/why-designs-look-like-ai.md`) — mandatory reference when creating or fixing styles |
-| `scripts/` | Rendering (`render_slides.mjs`), PPTX export (`export_ppt.mjs`), style preview gallery builder (`build_style_gallery.mjs`), shared-engine check (`check_shared_engine_usage.mjs`), and internal benchmark/audit tooling |
+| `scripts/` | Rendering (`render_slides.mjs`), PPTX export (`export_ppt.mjs`), zero-token deck preview packer (`build_chat_preview.mjs`), style preview gallery builder (`build_style_gallery.mjs`), shared-engine check (`check_shared_engine_usage.mjs`), and internal benchmark/audit tooling |
 | `scripts/slide_engine/` | Executable runtime mirror for styles (`styles.mjs`), structures (`structures.mjs`, `structure_renderers.mjs`, `structure_shell.mjs`), layout selection (`layout_selection.mjs`), shell (`shell.mjs`), renderers (`renderers.mjs`), validation, and audit |
-| `skills/maker/` | **Portable distributable skill bundle** mirroring `SKILL.md`, `references/`, `styles/`, `research/avoid-ai-design/`, and standalone `scripts/render_slides.mjs` + `export_ppt.mjs` |
+| `skills/maker/` | **Portable distributable skill bundle** mirroring `SKILL.md`, `references/`, `styles/`, `research/avoid-ai-design/`, and standalone `scripts/render_slides.mjs`, `export_ppt.mjs`, `build_chat_preview.mjs` |
 | `outputs/html/` | Generated `1600x900` HTML slides and local style preview decks |
 | `outputs/rendered/` | Rendered PNG slides from Playwright |
 | `outputs/ppt/` | Exported 16:9 PPTX decks |
@@ -97,6 +98,7 @@ Follow [`SKILL.md`](./SKILL.md) as the canonical workflow and load references in
 8. `references/safe-zone.md`
 9. `references/geometry-preserve.md` (for diagrams, org charts, framework maps, or strict tables)
 10. `styles/<Theme>/<style-name>.md` (e.g., `styles/General/noir-ribbon.md`, for the chosen style before writing HTML)
+11. `references/chat-preview-widget.md` (when delivering HTML slides in Antigravity, to embed the interactive inline deck preview)
 
 ---
 
