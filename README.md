@@ -19,7 +19,7 @@ If you want a ready-made Markdown skeleton, start from [`references/deck-markdow
 
 ## What It Does
 
-- Walks the user through an **interactive multiple-choice quiz** (`Theme -> Style -> Presentation Structure`), displaying bundled style preview visuals (`styles/General/previews/gallery.jpg` + individual thumbnails), highlighting 1–2 `(Recommended)` fits first while keeping every style and all 11 presentation structures selectable.
+- Walks the user through an **interactive multiple-choice quiz** (`Theme -> Style -> Presentation Structure`), displaying bundled style preview visuals (`styles/General/previews/gallery.jpg` + individual thumbnails), highlighting 1–2 `(Recommended)` fits first while keeping every style and all 12 presentation structures selectable.
 - Accepts page-by-page Markdown as the primary content handoff format.
 - Classifies each slide by content role before choosing a layout prototype.
 - Enforces a fixed safe content frame so primary content stays presentation-safe.
@@ -46,7 +46,7 @@ The important reference chain is:
 
 1. [`references/theme-selector.md`](./references/theme-selector.md) (ask the user to choose a theme first)
 2. [`references/style-selector.md`](./references/style-selector.md) (show all styles available in the chosen theme)
-3. [`references/presentation-structure-selector.md`](./references/presentation-structure-selector.md) (show all 11 presentation structures when no Markdown structure is given)
+3. [`references/presentation-structure-selector.md`](./references/presentation-structure-selector.md) (show all 12 presentation structures when no Markdown structure is given)
 4. [`references/presentation-layout-rules.md`](./references/presentation-layout-rules.md)
 5. [`references/html-review-checklist.md`](./references/html-review-checklist.md)
 6. [`references/presentation-quality-rubric.md`](./references/presentation-quality-rubric.md)

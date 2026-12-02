@@ -29,7 +29,7 @@ Keep the interactive quiz crisp and identical across **Antigravity** (`ask_quest
    - Present **all** styles in the chosen theme using **clean style names only** (never `Style X` or internal IDs). Prefix **1–2 best-fit styles** for the topic with `(Recommended)` and place them **first**. Paginate cleanly (`More styles →` / `← Back`). Wait for their choice.
 3. **Step 3 — Presentation Structure** *(skip if the user provided page-by-page Markdown `Page 1`, `Page 2`, ... or already named a structure)*:
    - Read [presentation-structure-selector.md](./references/presentation-structure-selector.md).
-   - Present **all 11 presentation structures** as selectable options, prefixing **1–2 best-fit structures** with `(Recommended)` and placing them **first**, paginated to host limits (`More structures →` / `← Back`). Wait for their choice.
+   - Present **all 12 presentation structures** as selectable options, prefixing **1–2 best-fit structures** with `(Recommended)` and placing them **first**, paginated to host limits (`More structures →` / `← Back`). Wait for their choice.
    - When page-by-page Markdown **is** provided, follow the user's Markdown page structure instead of reorganizing their pages.
 
 Default quiz language to English (keep generated slide copy in the user's source language unless translation is requested). Never hide non-recommended options.

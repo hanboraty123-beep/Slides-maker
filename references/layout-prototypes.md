@@ -4,15 +4,16 @@
 
 Classify each slide before writing HTML. Pick a layout prototype based on the slide's content role, not on habit.
 
-| Role | Description | Typical Content |
-|------|-------------|-----------------|
-| cover | Opening or title slide | Main title, subtitle, summary, metadata |
-| chronology | Timeline or sequence | Dated events, milestones |
-| comparison | Side-by-side structure | Two or more columns, pros and cons, grouped contrasts |
-| metric | Key-number emphasis | Big number plus supporting context |
-| thesis | Core argument slide | Thesis statement plus commentary |
-| synthesis | Multiple ideas combined | Cards, tags, mixed blocks |
-| closing | Conclusion or takeaway | Pillars, final reflections |
+| Role | Description | Typical Content | Density Tier |
+|------|-------------|-----------------|--------------|
+| cover | Opening or title slide | Main title, subtitle, summary, metadata | Low (Breather) |
+| divider | Chapter break (8+ slide decks) | Chapter number, bold section title, 1-line transition | Low (Breather) |
+| chronology | Timeline or sequence | Dated events, milestones | Medium |
+| comparison | Side-by-side structure | Two or more columns, pros and cons, grouped contrasts | High |
+| metric | Key-number emphasis | Big number plus supporting context | Low (Breather) |
+| thesis | Core argument slide | Thesis statement plus commentary | Medium |
+| synthesis | Multiple ideas combined | Cards, tags, mixed blocks | High |
+| closing | Conclusion or takeaway | Pillars, final reflections | Medium |
 
 Instruction: identify the content role for every slide first, then select a layout from the recommendation matrix.
 
@@ -42,16 +43,16 @@ The executable mapping lives in the shared slide engine manifest, while this doc
 
 | Style | Cover Prototype | Grid / Structure |
 |-------|----------------|-----------------|
-| C (poster) | `cover-riso-poster` | 2-col (0.65fr / 0.35fr): headline left / year + note stack right |
-| D (geometry) | `cover-bauhaus-frame` | 2×2 grid: meta+year / geo-block / headline / notes |
-| G (brutal) | `cover-brutal-stack` | Vertical stack: headline (104px) / 3 sticker cards / subhead |
-| J (playful) | `cover-memphis-splash` | 2-col grid top / full-width badge row bottom |
-| K (diagonal) | `cover-diagonal-blocks` | 2-col asymmetric title + cobalt-ruled side notes / bottom metadata bar with 45° diagonal wedges |
-| L (seminar) | `cover-seminar-burst` | 2-col asymmetric grotesque title + borderless plum panels with stacked oval/flower vector burst |
-| M (noir) | `cover-noir-ribbon` | Dark matte monochrome asymmetric cover + 5×2 dot matrix & sweeping grainy chromatic ribbon |
-| N (scrapbook) | `cover-doodle-notebook` | Graph-paper notebook cover framed by offset-stroked color blobs + ink-bordered pill/sticky notes |
-| O (campaign) | `cover-cobalt-volt` | Royal cobalt asymmetric cover + stacked volt ellipses, scribble underline & cool-white pill notes |
-| P (editorial-block) | `cover-marine-marigold` | Deep marine navy cover + monolithic marigold headline & sharp 0px marigold vertical split |
+| Risograph Print (`poster`) | `cover-riso-poster` | 2-col (0.65fr / 0.35fr): headline left / year + note stack right |
+| Bauhaus Geometry (`geometry`) | `cover-bauhaus-frame` | 2×2 grid: meta+year / geo-block / headline / notes |
+| Neo Brutalism (`brutal`) | `cover-brutal-stack` | Vertical stack: headline (104px) / 3 sticker cards / subhead |
+| Memphis Pop (`playful`) | `cover-memphis-splash` | 2-col grid top / full-width badge row bottom |
+| Diagonal Cobalt (`diagonal`) | `cover-diagonal-blocks` | 2-col asymmetric title + cobalt-ruled side notes / bottom metadata bar with 45° diagonal wedges |
+| Seminar Geometric (`seminar`) | `cover-seminar-burst` | 2-col asymmetric grotesque title + borderless plum panels with stacked oval/flower vector burst |
+| Noir Ribbon (`noir`) | `cover-noir-ribbon` | Dark matte monochrome asymmetric cover + 5×2 dot matrix & sweeping grainy chromatic ribbon |
+| Grid Doodle (`scrapbook`) | `cover-doodle-notebook` | Graph-paper notebook cover framed by offset-stroked color blobs + ink-bordered pill/sticky notes |
+| Cobalt Volt (`campaign`) | `cover-cobalt-volt` | Royal cobalt asymmetric cover + stacked volt ellipses, scribble underline & cool-white pill notes |
+| Marine Marigold (`editorial-block`) | `cover-marine-marigold` | Deep marine navy cover + monolithic marigold headline & sharp 0px marigold vertical split |
 
 **Cover whitespace rule**: the last direct live child of `.layout-root` must have its `bottom` >= 60% of `.main-frame` height. Covers that leave the lower 40% completely empty are considered a layout failure.
 
@@ -184,11 +185,26 @@ Each card contains a label and descriptive text.
 Bottom: footer.
 Use for: `thesis` or `comparison` slides with structured labeled statements.
 
+### 13. `section-divider`
+
+```css
+.layout-root.section-divider {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 36px;
+  align-items: center;
+}
+```
+
+Left rail: oversized chapter numeral (`120px` accent display, e.g., `01`, `02`) + optional short act label.
+Right column: bold section display title (`64px–76px`), 1-sentence narrative transition (`24px`), and optional 2–3 compact upcoming-beat tags.
+Use for: `divider` breather slides between Acts on **8–15+ slide decks** (Low density).
+
 ---
 
-## Presentation Structure Dedicated Prototypes (11 Structures)
+## Presentation Structure Dedicated Prototypes (12 Structures)
 
-When generating slides from one of the 11 presentation structures in [`presentation-structure-selector.md`](./presentation-structure-selector.md), build the dedicated layout prototype using the exact spatial composition below (styled with the chosen style's palette, typography, and surface treatment, and kept strictly inside `.main-frame`):
+When generating slides from one of the 12 presentation structures in [`presentation-structure-selector.md`](./presentation-structure-selector.md), build the dedicated layout prototype using the exact spatial composition below (styled with the chosen style's palette, typography, and surface treatment, and kept strictly inside `.main-frame`):
 
 ### S1. `problem-solution-bridge` (Problem -> Solution)
 - **Grid:** `grid-template-rows: auto 1fr auto; gap: 18px`
@@ -241,26 +257,33 @@ When generating slides from one of the 11 presentation structures in [`presentat
 - **Grid:** `grid-template-rows: auto 1fr; gap: 18px`
 - **Body (`.pr-grid`):** 2×2 executive report grid (`grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px`): **Goal**, **Method**, **Results**, and **Conclusion**.
 
+### S12. `executive-pyramid` (Executive Briefing)
+- **Grid:** `grid-template-rows: auto auto 1fr auto; gap: 18px`
+- **Row 2 (`.ep-answer`):** Full-width **Governing Recommendation / Answer First** hero banner (`28px` bold conclusion).
+- **Row 3 (`.ep-pillars`):** 3 equal **Supporting Argument** columns (`grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px`), each with headline claim + proof metric/evidence.
+- **Row 4 (`.ep-decision`):** Full-width **Key Risk & Decision Needed** strip (`display: grid; grid-template-columns: 1fr 1fr; gap: 20px`).
+
 ## Style To Layout Recommendation Matrix
 
 | Style | Family | Cover | Chronology | Comparison | Metric | Thesis | Synthesis | Closing |
 |-------|--------|-------|------------|------------|--------|--------|-----------|---------|
-| C | poster | cover-riso-poster | offset-timeline | comparison-bands | evidence-quote | editorial-thesis | card-constellation | manifesto-wall |
-| D | geometry | cover-bauhaus-frame | offset-timeline | comparison-bands | metric-commentary | ledger-columns | card-constellation | ledger-columns |
-| G | brutal | cover-brutal-stack | story-rail | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
-| J | playful | cover-memphis-splash | offset-timeline | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
-| K | diagonal | cover-diagonal-blocks | chronology-matrix | ledger-columns | metric-commentary | editorial-thesis | comparison-bands | ledger-columns |
-| L | seminar | cover-seminar-burst | process-ribbon | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
-| M | noir | cover-noir-ribbon | chronology-matrix | ledger-columns | metric-commentary | editorial-thesis | comparison-bands | manifesto-wall |
-| N | scrapbook | cover-doodle-notebook | offset-timeline | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
-| O | campaign | cover-cobalt-volt | process-ribbon | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
-| P | editorial-block | cover-marine-marigold | chronology-matrix | ledger-columns | metric-commentary | editorial-thesis | comparison-bands | ledger-columns |
+| Risograph Print | poster | cover-riso-poster | offset-timeline | comparison-bands | evidence-quote | editorial-thesis | card-constellation | manifesto-wall |
+| Bauhaus Geometry | geometry | cover-bauhaus-frame | offset-timeline | comparison-bands | metric-commentary | ledger-columns | card-constellation | ledger-columns |
+| Neo Brutalism | brutal | cover-brutal-stack | story-rail | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| Memphis Pop | playful | cover-memphis-splash | offset-timeline | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| Diagonal Cobalt | diagonal | cover-diagonal-blocks | chronology-matrix | ledger-columns | metric-commentary | editorial-thesis | comparison-bands | ledger-columns |
+| Seminar Geometric | seminar | cover-seminar-burst | process-ribbon | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| Noir Ribbon | noir | cover-noir-ribbon | chronology-matrix | ledger-columns | metric-commentary | editorial-thesis | comparison-bands | manifesto-wall |
+| Grid Doodle | scrapbook | cover-doodle-notebook | offset-timeline | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| Cobalt Volt | campaign | cover-cobalt-volt | process-ribbon | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| Marine Marigold | editorial-block | cover-marine-marigold | chronology-matrix | ledger-columns | metric-commentary | editorial-thesis | comparison-bands | ledger-columns |
 
-## Diversity Rules
+## Diversity & Density Rhythm Rules
 
 - Do not use the same layout prototype on consecutive slides.
+- **Density rhythm:** Never stack 2 High-density layouts (e.g., `card-constellation`, `comparison-verdict`, `data-brief`, `project-report-grid`) back-to-back without a Low (`section-divider`, `metric-commentary`, `evidence-quote`) or Medium (`editorial-thesis`, `process-ribbon`, `ledger-columns`) breather slide in between.
 - If the recommended layout was used on the previous slide, switch to another candidate that still fits the current role.
-- A 10-slide deck should use at least 5 distinct layout prototypes.
+- A 10-slide deck should use at least 5 distinct layout prototypes (plus 1–2 `section-divider` breathers).
 - When content is ambiguous between two roles, prefer the layout family that has not been used recently.
 
 ## Usage Steps

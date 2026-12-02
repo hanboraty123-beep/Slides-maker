@@ -24,7 +24,7 @@ Read [`SKILL.md`](./SKILL.md) in full before generating slides or modifying the 
   1. **Theme:** Ask the user to choose a theme first (unless already specified), marking the best fit `(Recommended)` first (and adding `Auto-select best fit` when only 1 theme exists so `minItems >= 2`).
   2. **Style:** Show bundled style previews using the host's best visual mechanism (`gallery_widget.html` via `<agent-embed>` in Antigravity, inline `gallery.jpg` in ChatGPT/Claude web, or clickable local paths to `gallery.jpg` + `gallery_widget.html` in Codex/Claude Code CLI) alongside all styles in the theme (paginated to host limits), always prefixing **1–2 best-fit styles** with `(Recommended)` and placing them first.
   3. **Presentation Structure:**
-     - **Without page-by-page Markdown:** Present **all 11 presentation structures** as selectable choices (paginated to host limits), always prefixing **1–2 best-fit structures** with `(Recommended)` and placing them first, and build the slide sequence and layouts directly from the chosen structure's beat sequence and dedicated layout prototype.
+     - **Without page-by-page Markdown:** Present **all 12 presentation structures** as selectable choices (paginated to host limits), always prefixing **1–2 best-fit structures** with `(Recommended)` and placing them first, and build the slide sequence and layouts directly from the chosen structure's beat sequence, multi-size scaling rules (4–15+ slides with `section-divider` breathers), density rhythm, and dedicated layout prototype.
      - **With page-by-page Markdown (`Page 1`, `Page 2`, ...):** Follow the user's Markdown page structure instead of reorganizing their pages.
 - **No Light/Dark (`background_mode`) Switching:** Removed intentionally to keep styles clean and authentic. Every style uses its own native canvas and surface palette.
 - **Clean Chrome Default:** `chrome=none` by default. Never print internal style names or layout IDs on slides. Only add footer text when the user provides real sources/citations/footnotes or explicitly asks for page numbers.
@@ -48,7 +48,7 @@ Read [`SKILL.md`](./SKILL.md) in full before generating slides or modifying the 
   - **Cobalt Volt** (`cobalt-volt.md`)
   - **Marine Marigold** (`marine-marigold.md`)
 
-### Active Presentation Structures (11 Structures & Dedicated Layouts)
+### Active Presentation Structures (12 Structures & Dedicated Layouts + `section-divider`)
 Defined in [`references/presentation-structure-selector.md`](./references/presentation-structure-selector.md), [`references/layout-prototypes.md`](./references/layout-prototypes.md), and mirrored in `scripts/slide_engine/structures.mjs`, `structure_renderers.mjs`, `structure_shell.mjs`:
 
 1. **Problem -> Solution** (`problem-solution-bridge`)
@@ -62,6 +62,7 @@ Defined in [`references/presentation-structure-selector.md`](./references/presen
 9. **Data / Statistics** (`data-brief`)
 10. **Case study** (`case-study-arc`)
 11. **Project report** (`project-report-grid`)
+12. **Executive Briefing** (`executive-pyramid`)
 
 ---
 
@@ -90,7 +91,7 @@ Follow [`SKILL.md`](./SKILL.md) as the canonical workflow and load references in
 
 1. `references/theme-selector.md` (ask the user to choose a theme first when theme/style is unspecified)
 2. `references/style-selector.md` (show all styles available in the chosen theme)
-3. `references/presentation-structure-selector.md` (show all 11 presentation structures when no page-by-page Markdown is given)
+3. `references/presentation-structure-selector.md` (show all 12 presentation structures when no page-by-page Markdown is given)
 4. `references/presentation-layout-rules.md`
 5. `references/html-review-checklist.md`
 6. `references/presentation-quality-rubric.md` (for `client-facing` or `public-stage` decks)

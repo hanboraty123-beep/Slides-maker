@@ -8,7 +8,7 @@ Run this 3-step selection as an **interactive multiple-choice quiz** using the h
 
 1. **Step 1 — Pick a Theme:** Ask the user to choose a theme via the interactive multiple-choice tool (unless they already named a theme or a specific style). Prefix the best-fit theme with `(Recommended)` and place it first.
 2. **Step 2 — Preview & Pick a Style:** Wait for the user's theme choice. Once chosen, open [`style-selector.md`](./style-selector.md), **show the bundled style preview visuals** (`./styles/<Theme>/previews/gallery_widget.html`, `gallery.jpg`, and `<style-name>.jpg` thumbnails), and present **all styles available in that theme** as clickable multiple-choice options with 1–2 best fits prefixed `(Recommended)` and placed first.
-3. **Step 3 — Pick a Presentation Structure:** Wait for the user's style choice. Once chosen, open [`presentation-structure-selector.md`](./presentation-structure-selector.md) and present **all 11 presentation structures** as clickable multiple-choice options with 1–2 best fits prefixed `(Recommended)` and placed first (unless the user already provided a page-by-page Markdown structure or named a presentation structure).
+3. **Step 3 — Pick a Presentation Structure:** Wait for the user's style choice. Once chosen, open [`presentation-structure-selector.md`](./presentation-structure-selector.md) and present **all 12 presentation structures** as clickable multiple-choice options with 1–2 best fits prefixed `(Recommended)` and placed first (unless the user already provided a page-by-page Markdown structure or named a presentation structure).
 4. Load the chosen style file from `./styles/<Theme>/<style-name>.md` (e.g., `./styles/General/noir-ribbon.md`).
 
 ## Available Themes

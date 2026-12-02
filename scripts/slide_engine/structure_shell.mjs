@@ -1,6 +1,6 @@
 export function getStructureShellCss() {
   return `
-    /* ── 11 Presentation Structure Dedicated Layouts ────────────────────── */
+    /* ── 12 Presentation Structure Dedicated Layouts + Section Divider ──── */
     .problem-solution-bridge,
     .comparison-verdict,
     .pitch-canvas,
@@ -11,7 +11,8 @@ export function getStructureShellCss() {
     .demo-walkthrough,
     .data-brief,
     .case-study-arc,
-    .project-report-grid{grid-template-rows:auto 1fr auto;gap:18px;align-content:stretch}
+    .project-report-grid,
+    .executive-pyramid{grid-template-rows:auto 1fr auto;gap:18px;align-content:stretch}
 
     .problem-solution-bridge .headline,
     .comparison-verdict .headline,
@@ -23,7 +24,8 @@ export function getStructureShellCss() {
     .demo-walkthrough .headline,
     .data-brief .headline,
     .case-study-arc .headline,
-    .project-report-grid .headline{font-size:56px;max-width:1120px}
+    .project-report-grid .headline,
+    .executive-pyramid .headline{font-size:56px;max-width:1120px}
 
     /* 1. Problem -> Solution */
     .ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
@@ -110,5 +112,26 @@ export function getStructureShellCss() {
     .pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
     .pr-card{display:grid;align-content:start;gap:10px}
     .pr-card p,.pr-card li{font-size:20px;line-height:1.4}
+
+    /* 12. Executive Briefing (Pyramid Principle) */
+    .executive-pyramid{grid-template-rows:auto auto 1fr auto}
+    .ep-answer{display:grid;gap:6px;padding:18px 24px}
+    .ep-answer p{font-size:26px;font-weight:700;line-height:1.28}
+    .ep-pillars{display:grid;gap:18px;align-items:stretch}
+    .ep-pillar{display:grid;align-content:start;gap:10px}
+    .ep-pillar p{font-size:19px;line-height:1.4}
+    .ep-decision{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .ep-risk,.ep-ask{display:grid;gap:6px;padding:16px 22px}
+    .ep-risk p,.ep-ask p{font-size:19px;font-weight:600;line-height:1.35}
+
+    /* Section Divider (Chapter Breather for 8-15+ slide decks) */
+    .section-divider{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center}
+    .sd-rail{display:grid;gap:10px;align-content:center}
+    .sd-num{font-family:var(--accentFont);font-size:120px;line-height:.9;color:var(--accent)}
+    .sd-body{display:grid;gap:18px;align-content:center}
+    .sd-title{font-size:70px;line-height:1.06;max-width:960px}
+    .sd-transition{font-size:24px;line-height:1.4;max-width:860px}
+    .sd-tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+    .sd-tag{padding:10px 16px;font-size:16px;font-weight:600}
   `;
 }

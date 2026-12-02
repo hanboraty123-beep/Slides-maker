@@ -188,6 +188,8 @@ function supportsLayout(spec, layoutId) {
     "data-brief": () => Boolean(Array.isArray(spec.metrics) || spec.metric || Array.isArray(spec.chartBars)),
     "case-study-arc": () => Boolean(spec.background || spec.challenge || spec.action || spec.result),
     "project-report-grid": () => Boolean(spec.goal || spec.method || spec.results || spec.conclusion),
+    "executive-pyramid": () => Boolean(spec.answer || spec.thesis || Array.isArray(spec.pillars) || spec.decision),
+    "section-divider": () => Boolean(spec.role === "divider" || spec.chapter || spec.actLabel),
   };
   return requirements[layoutId]?.() ?? false;
 }

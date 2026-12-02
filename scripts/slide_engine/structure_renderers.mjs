@@ -334,6 +334,51 @@ function renderProjectReportGrid(plan) {
   </section>`;
 }
 
+// 12. Executive Briefing: answer first, supporting pillars, risks, decision
+function renderExecutivePyramid(plan) {
+  const answer = plan.answer || plan.thesis || "";
+  const pillars = plan.pillars || plan.columns || [];
+  const risk = plan.risk || { label: "Key Risk", text: "" };
+  const decision = plan.decision || { label: "Decision Needed", text: plan.ask || "" };
+  return `<section class="layout-root executive-pyramid">
+    ${renderHeader(plan)}
+    <div class="panel ep-answer" data-main-item>
+      <div class="panel-label">Governing Recommendation</div>
+      <p>${escapeHtml(answer)}</p>
+    </div>
+    <div class="ep-pillars" style="grid-template-columns:repeat(${Math.max(2, Math.min(pillars.length || 3, 3))},minmax(0,1fr))">
+      ${pillars.map((pillar, idx) => `<article class="panel ep-pillar" data-main-item>
+        <div class="panel-label">Pillar ${String(idx + 1).padStart(2, "0")}</div>
+        <h3>${escapeHtml(pillar.title || pillar.heading || "")}</h3>
+        <p>${escapeHtml(pillar.text || pillar.body || "")}</p>
+      </article>`).join("")}
+    </div>
+    <div class="ep-decision" data-main-item>
+      <div class="panel ep-risk"><span class="panel-label">${escapeHtml(risk.label || "Key Risk")}</span><p>${escapeHtml(risk.text || risk)}</p></div>
+      <div class="panel ep-ask"><span class="panel-label">${escapeHtml(decision.label || "Decision Needed")}</span><p>${escapeHtml(decision.text || decision)}</p></div>
+    </div>
+  </section>`;
+}
+
+// Chapter breather for 8-15+ slide decks
+function renderSectionDivider(plan) {
+  const chapter = plan.chapter || plan.blocks?.[0]?.text || "02";
+  const title = plan.blocks?.[1]?.text || plan.title || "";
+  const transition = plan.blocks?.[2]?.text || plan.lead || "";
+  const tags = plan.tags || [];
+  return `<section class="layout-root section-divider">
+    <div class="sd-rail" data-main-item>
+      <div class="sd-num">${escapeHtml(chapter)}</div>
+      ${plan.actLabel ? `<div class="panel-label">${escapeHtml(plan.actLabel)}</div>` : ""}
+    </div>
+    <div class="sd-body" data-main-item>
+      <h1 class="headline sd-title">${escapeHtml(title)}</h1>
+      ${transition ? `<p class="body-copy sd-transition">${escapeHtml(transition)}</p>` : ""}
+      ${tags.length ? `<div class="sd-tags">${tags.map((t) => `<span class="panel sd-tag">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+    </div>
+  </section>`;
+}
+
 export const structureRenderers = {
   "problem-solution-bridge": renderProblemSolutionBridge,
   "comparison-verdict": renderComparisonVerdict,
@@ -346,4 +391,6 @@ export const structureRenderers = {
   "data-brief": renderDataBrief,
   "case-study-arc": renderCaseStudyArc,
   "project-report-grid": renderProjectReportGrid,
+  "executive-pyramid": renderExecutivePyramid,
+  "section-divider": renderSectionDivider,
 };
