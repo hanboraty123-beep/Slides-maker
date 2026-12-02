@@ -1,0 +1,39 @@
+# Default behavior: auto-detect text files and normalize to LF
+* text=auto eol=lf
+
+# Source, config, and documentation (enforce LF across Windows/macOS/Linux)
+*.md text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+
+# Windows scripts
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Lockfiles
+package-lock.json text eol=lf linguist-generated=true
+
+# Binary assets (prevent line-ending corruption and noisy diffs)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.pptx binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary

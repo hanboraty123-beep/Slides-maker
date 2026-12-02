@@ -1,0 +1,272 @@
+# Layout Prototypes
+
+## Content Role Classification
+
+Classify each slide before writing HTML. Pick a layout prototype based on the slide's content role, not on habit.
+
+| Role | Description | Typical Content |
+|------|-------------|-----------------|
+| cover | Opening or title slide | Main title, subtitle, summary, metadata |
+| chronology | Timeline or sequence | Dated events, milestones |
+| comparison | Side-by-side structure | Two or more columns, pros and cons, grouped contrasts |
+| metric | Key-number emphasis | Big number plus supporting context |
+| thesis | Core argument slide | Thesis statement plus commentary |
+| synthesis | Multiple ideas combined | Cards, tags, mixed blocks |
+| closing | Conclusion or takeaway | Pillars, final reflections |
+
+Instruction: identify the content role for every slide first, then select a layout from the recommendation matrix.
+
+## Layout Prototype Library
+
+### 1. `hero-cover`
+
+```css
+.layout-root.hero-cover {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 28px;
+  align-content: stretch;
+}
+```
+
+Left column: eyebrow, headline, subtitle, body copy.
+Right column: stacked info panels.
+Use for: `cover` slides — **fallback only**. Prefer a style-specific cover prototype (see table below).
+
+---
+
+## Style-Specific Cover Prototypes
+
+Each style maps to its own cover prototype with a distinct DOM skeleton. The script pipeline reads `style.coverPrototype` directly; the AI agent should select the matching prototype from this table.
+The executable mapping lives in the shared slide engine manifest, while this document is the human-readable reference.
+
+| Style | Cover Prototype | Grid / Structure |
+|-------|----------------|-----------------|
+| C (poster) | `cover-riso-poster` | 2-col (0.65fr / 0.35fr): headline left / year + note stack right |
+| D (geometry) | `cover-bauhaus-frame` | 2×2 grid: meta+year / geo-block / headline / notes |
+| G (brutal) | `cover-brutal-stack` | Vertical stack: headline (104px) / 3 sticker cards / subhead |
+| J (playful) | `cover-memphis-splash` | 2-col grid top / full-width badge row bottom |
+| K (diagonal) | `cover-diagonal-blocks` | 2-col asymmetric title + cobalt-ruled side notes / bottom metadata bar with 45° diagonal wedges |
+| L (seminar) | `cover-seminar-burst` | 2-col asymmetric grotesque title + borderless plum panels with stacked oval/flower vector burst |
+| M (noir) | `cover-noir-ribbon` | Dark matte monochrome asymmetric cover + 5×2 dot matrix & sweeping grainy chromatic ribbon |
+| N (scrapbook) | `cover-doodle-notebook` | Graph-paper notebook cover framed by offset-stroked color blobs + ink-bordered pill/sticky notes |
+| O (campaign) | `cover-cobalt-volt` | Royal cobalt asymmetric cover + stacked volt ellipses, scribble underline & cool-white pill notes |
+| P (editorial-block) | `cover-marine-marigold` | Deep marine navy cover + monolithic marigold headline & sharp 0px marigold vertical split |
+
+**Cover whitespace rule**: the last direct live child of `.layout-root` must have its `bottom` >= 60% of `.main-frame` height. Covers that leave the lower 40% completely empty are considered a layout failure.
+
+---
+
+### 2. `editorial-thesis`
+
+```css
+.layout-root.editorial-thesis {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 28px;
+}
+```
+
+Left column: eyebrow, headline, lead copy, thesis statement.
+Right column: accent figure plus commentary panels.
+Bottom area: footer copy.
+Use for: `thesis` slides with a strong central claim and support.
+
+### 3. `metric-commentary`
+
+```css
+.layout-root.metric-commentary {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 28px;
+  align-items: stretch;
+}
+```
+
+One side: eyebrow, headline, lead copy, bullet list.
+Other side: metric card with a large number, label, and note.
+Use for: `metric` slides where one number must dominate.
+
+### 4. `comparison-bands`
+
+```css
+.layout-root.comparison-bands {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.band-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+```
+
+Top: header section with eyebrow, headline, lead copy.
+Middle: vertically stacked band cards with heading plus bullet list.
+Bottom: footer.
+Use for: `comparison` slides with two or more labeled groups.
+
+### 5. `card-constellation`
+
+```css
+.layout-root.card-constellation {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(82px, auto);
+  gap: 14px;
+}
+/* Card span variation: span-1=5col, span-2=3col, span-3=4col, span-4=6col */
+```
+
+Top: header section.
+Middle: mosaic grid of cards with tag, title, and text. Let cards vary in column span.
+Bottom: footer.
+Use for: `synthesis` slides with 3 to 4 independent ideas.
+
+### 6. `offset-timeline`
+
+Full-width header on top.
+Below: four equal-width milestone cards.
+Offsets: `offset-2` and `offset-4` shift down `96px`; `offset-3` shifts down `44px`.
+Bottom: footer.
+Use for: `chronology` slides with 3 to 4 dated events.
+
+### 7. `story-rail`
+
+Two columns at roughly `40:60`.
+Left rail: a large figure, label, and note as the visual anchor.
+Right column: headline, lead copy, and a `2 x 2` card grid.
+Bottom: footer.
+Use for: `chronology` or `metric` slides with one dominant number plus several explanations.
+
+### 8. `process-ribbon`
+
+Full-width header on top.
+Below: three equal-width step cards.
+Each step card includes a tag, title, text, and an accent rule near the top.
+Bottom: footer.
+Use for: `comparison` slides with 3 to 4 ordered steps.
+
+### 9. `evidence-quote`
+
+Two columns at roughly `55:45`.
+Left column: eyebrow, headline, oversized quote or figure, lead copy.
+Right column: stacked evidence panels.
+Use for: `metric` or `thesis` slides where one quote or figure leads and evidence supports it.
+
+### 10. `chronology-matrix`
+
+Full-width header on top.
+Below: four equal-width cells in a dense chronology grid.
+Each cell contains date, title, and text.
+Bottom: footer.
+Use for: `chronology` slides with 4 or more dated entries.
+
+### 11. `manifesto-wall`
+
+Full-width header on top.
+Below: three equal-width pillar cards.
+Each pillar contains a title and text.
+Bottom: footer.
+Use for: `closing` slides with 3 major takeaways.
+
+### 12. `ledger-columns`
+
+Full-width header on top.
+Below: three equal-width ledger cards.
+Each card contains a label and descriptive text.
+Bottom: footer.
+Use for: `thesis` or `comparison` slides with structured labeled statements.
+
+---
+
+## Presentation Structure Dedicated Prototypes (11 Structures)
+
+When generating slides from one of the 11 presentation structures in [`presentation-structure-selector.md`](./presentation-structure-selector.md), build the dedicated layout prototype using the exact spatial composition below (styled with the chosen style's palette, typography, and surface treatment, and kept strictly inside `.main-frame`):
+
+### S1. `problem-solution-bridge` (Problem -> Solution)
+- **Grid:** `grid-template-rows: auto 1fr auto; gap: 18px`
+- **Middle (`.ps-grid`):** `grid-template-columns: 1fr 1fr; gap: 20px` — Left column stacks **Problem** + **Root Causes**; Right column stacks **Solution** + **Benefits**.
+- **Bottom (`.ps-next`):** Full-width horizontal **Next Steps** strip (`display: flex; justify-content: space-between; gap: 20px`).
+
+### S2. `comparison-verdict` (Comparison)
+- **Grid:** `grid-template-rows: auto 1fr auto; gap: 18px`
+- **Middle (`.cv-options`):** 2–3 equal side-by-side Option columns (`grid-template-columns: repeat(N, minmax(0, 1fr)); gap: 18px`), each showing Option name, **Pros** list, and **Cons** list.
+- **Bottom (`.cv-verdict`):** Full-width **Verdict** callout bar (`display: flex; align-items: center; gap: 20px`).
+
+### S3. `pitch-canvas` (Pitch / Proposal)
+- **Grid:** `grid-template-rows: auto 1fr auto; gap: 18px`
+- **Middle (`.pitch-grid`):** `grid-template-columns: 1.05fr 0.95fr; gap: 20px` — Left column stacks **The Idea** + **Why It Matters**; Right column holds numbered **Execution Plan** steps.
+- **Bottom (`.pitch-ask`):** Full-width bold **The Ask** bar (`display: flex; align-items: center; gap: 20px`).
+
+### S4. `explainer-breakdown` (Informative / Explainer)
+- **Grid:** `grid-template-rows: auto 1fr auto; gap: 18px`
+- **Middle (`.exp-grid`):** `grid-template-columns: 1fr 1.15fr; gap: 20px` — Left column lists **Key Points**; Right column is a 2-column **Examples** grid (`grid-template-columns: 1fr 1fr; gap: 16px`).
+- **Bottom (`.exp-summary`):** Full-width **Summary** takeaway bar.
+
+### S5. `tutorial-steps` (How-to / Tutorial)
+- **Grid:** `grid-template-rows: auto auto 1fr auto; gap: 18px`
+- **Row 2 (`.tut-goal`):** Full-width **Goal** strip.
+- **Row 3 (`.tut-steps-grid`):** 2–4 ordered **Step** cards (`grid-template-columns: repeat(N, minmax(0, 1fr)); gap: 16px`).
+- **Row 4 (`.tut-tips`):** Full-width **Tips** callout bar with flex-wrapped tip items.
+
+### S6. `timeline-stages` (Process / Timeline)
+- **Grid:** `grid-template-rows: auto 1fr auto; gap: 18px`
+- **Middle (`.ts-track`):** Full-width horizontal progression of 2–5 ordered **Stages** (`grid-template-columns: repeat(N, minmax(0, 1fr)); gap: 16px`), each with a prominent stage/date marker (`26px` accent), title, and concise description.
+
+### S7. `cause-effect-flow` (Cause and Effect)
+- **Grid:** `grid-template-rows: auto 1fr auto; gap: 18px`
+- **Middle (`.ce-grid`):** 3 equal directional columns (`grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px`): **What Happened** -> **Why** -> **What Follows**.
+
+### S8. `demo-walkthrough` (Demo / Product showcase)
+- **Grid:** `grid-template-rows: auto 1fr; gap: 18px`
+- **Body (`.demo-grid`):** `grid-template-columns: 0.95fr 1.05fr; gap: 20px` — Left column is the **What It Is** hero/product frame (with optional callout highlight); Right column stacks **Key Features** above a numbered **Walkthrough** sequence.
+
+### S9. `data-brief` (Data / Statistics)
+- **Grid:** `grid-template-rows: auto auto 1fr; gap: 18px`
+- **Row 2 (`.db-kpis`):** 1–3 **Big Number** KPI cards (`64px` accent numerals + labels).
+- **Row 3 (`.db-lower`):** `grid-template-columns: 1.15fr 0.85fr; gap: 20px` — Left holds a clean inline horizontal bar chart (or SVG chart); Right holds concise **Takeaways**.
+
+### S10. `case-study-arc` (Case study)
+- **Grid:** `grid-template-rows: auto 1fr auto; gap: 18px`
+- **Middle (`.cs-grid`):** 2×2 narrative grid (`grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px`): **Background**, **Challenge**, **Action**, and **Result** (with a `56px` hero outcome figure).
+
+### S11. `project-report-grid` (Project report)
+- **Grid:** `grid-template-rows: auto 1fr; gap: 18px`
+- **Body (`.pr-grid`):** 2×2 executive report grid (`grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px`): **Goal**, **Method**, **Results**, and **Conclusion**.
+
+## Style To Layout Recommendation Matrix
+
+| Style | Family | Cover | Chronology | Comparison | Metric | Thesis | Synthesis | Closing |
+|-------|--------|-------|------------|------------|--------|--------|-----------|---------|
+| C | poster | cover-riso-poster | offset-timeline | comparison-bands | evidence-quote | editorial-thesis | card-constellation | manifesto-wall |
+| D | geometry | cover-bauhaus-frame | offset-timeline | comparison-bands | metric-commentary | ledger-columns | card-constellation | ledger-columns |
+| G | brutal | cover-brutal-stack | story-rail | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| J | playful | cover-memphis-splash | offset-timeline | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| K | diagonal | cover-diagonal-blocks | chronology-matrix | ledger-columns | metric-commentary | editorial-thesis | comparison-bands | ledger-columns |
+| L | seminar | cover-seminar-burst | process-ribbon | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| M | noir | cover-noir-ribbon | chronology-matrix | ledger-columns | metric-commentary | editorial-thesis | comparison-bands | manifesto-wall |
+| N | scrapbook | cover-doodle-notebook | offset-timeline | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| O | campaign | cover-cobalt-volt | process-ribbon | comparison-bands | metric-commentary | editorial-thesis | card-constellation | manifesto-wall |
+| P | editorial-block | cover-marine-marigold | chronology-matrix | ledger-columns | metric-commentary | editorial-thesis | comparison-bands | ledger-columns |
+
+## Diversity Rules
+
+- Do not use the same layout prototype on consecutive slides.
+- If the recommended layout was used on the previous slide, switch to another candidate that still fits the current role.
+- A 10-slide deck should use at least 5 distinct layout prototypes.
+- When content is ambiguous between two roles, prefer the layout family that has not been used recently.
+
+## Usage Steps
+
+1. Identify the content role for each slide.
+2. Look up the recommended prototype using the chosen style and role.
+3. If that prototype matches the previous slide, choose another valid prototype for the same role.
+4. Generate HTML according to the prototype's spatial arrangement.
+5. Track used prototypes across the whole deck to preserve variety.
