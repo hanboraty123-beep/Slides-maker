@@ -1,6 +1,5 @@
 # Slides Maker
 
-![Release](https://img.shields.io/badge/release-v0.3.0-1f2937)
 ![Skill](https://img.shields.io/badge/skill-maker-b85038)
 ![Agents](https://img.shields.io/badge/agents-Antigravity%20%7C%20Codex%20%7C%20Claude%20Code-4b5563)
 
