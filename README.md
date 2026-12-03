@@ -20,11 +20,13 @@ If you want a ready-made Markdown skeleton, start from [`references/deck-markdow
 ## What It Does
 
 - Walks the user through an **interactive multiple-choice quiz** (`Theme -> Style -> Presentation Structure`), displaying bundled style preview visuals (`styles/General/previews/gallery.jpg` + individual thumbnails), highlighting 1–2 `(Recommended)` fits first while keeping every style and all 12 presentation structures selectable.
+- Supports **user-created custom styles (`My Styles` / `Create your own style`)** saved in `~/.slides-maker/custom-styles/` (persisting across skill updates and projects) from template URLs, attached files (PDF, image, PPTX, HTML), or brand guidelines, following all anti-AI and image-treatment rules with automatic preview gallery generation when Playwright is available.
 - Accepts page-by-page Markdown as the primary content handoff format.
 - Classifies each slide by content role before choosing a layout prototype.
 - Enforces a fixed safe content frame so primary content stays presentation-safe.
 - Preserves geometry-sensitive diagrams and strict tables when structure carries meaning.
 - Reviews every generated HTML slide for overlap, clipping, and readability.
+- Supports optional **user-provided or internet-sourced images** (downloaded locally into `./outputs/html/assets/`, styled natively via each style's `## Image Treatment` rules, auto-inlined in chat previews, and verified before PNG/PPTX export).
 - Supports `presentation_scenario`, `quality_tier`, brand locks, and speaker-notes sidecars for public-stage decks.
 - Produces rubric-based audit reports for public-stage review instead of relying on layout checks alone.
 - Treats bundled public-stage demos as internal benchmark artifacts, not default public showcase material.
@@ -53,7 +55,8 @@ The important reference chain is:
 7. [`references/layout-prototypes.md`](./references/layout-prototypes.md)
 8. [`references/safe-zone.md`](./references/safe-zone.md)
 9. [`references/geometry-preserve.md`](./references/geometry-preserve.md) for diagrams and strict tables
-10. The chosen style file in [`styles/<Theme>/`](./styles/General/)
+10. [`references/image-guidelines.md`](./references/image-guidelines.md) when including user-provided or internet-sourced images
+11. The chosen style file in [`styles/<Theme>/`](./styles/General/) (including its `## Image Treatment` rules)
 
 The workflow is content-first:
 
@@ -109,7 +112,7 @@ See:
 
 ## Style Gallery
 
-Styles are organized by **theme** (currently `General` in [`styles/General/`](./styles/General/)). The skill currently ships with 10 active styles (`C`, `D`, `G`, `J`, `K`, `L`, `M`, `N`, `O`, `P`). Treat the gallery as a visual capability map:
+Styles are organized by **theme** across 7 theme folders: [`styles/General/`](./styles/General/) (10 active styles: `C`–`P`), [`styles/Creative-Editorial/`](./styles/Creative-Editorial/) (10 active styles: `ce1`–`ce10`), [`styles/Education-Research/`](./styles/Education-Research/) (12 active styles: `ed1`–`ed12`), [`styles/Marketing-Sales/`](./styles/Marketing-Sales/) (5 active styles: `ms1`–`ms5`), and [`styles/Playful-Events/`](./styles/Playful-Events/) (7 active styles: `Q`–`W`), plus 2 scaffolded themes ready for templates (`Business-Finance`, `Tech-Startup`). Treat the gallery as a visual capability map:
 controlled presentation languages that can be applied to different delivery contexts after the polish and audit passes.
 
 ### Style Profiles
@@ -126,6 +129,40 @@ controlled presentation languages that can be applied to different delivery cont
 | N | General | Grid Doodle | scrapbook | creative workshops, student/team project kickoffs, brainstorms, educational decks | High |
 | O | General | Cobalt Volt | campaign | marketing strategy decks, growth agency pitches, SaaS GTM plans, brand positioning | Very High |
 | P | General | Marine Marigold | editorial-block | creative briefs, fashion/editorial lookbooks, Swiss brand direction decks | Very High |
+| Q | Playful & Events | Marquee Game Night | playful | casino/game nights, live quiz broadcasts, award countdowns, party socials | High |
+| R | Playful & Events | Carnival Storybook | playful | community festivals, cultural carnivals, family-day programs, storytelling | High |
+| S | Playful & Events | Pixel Arcade | playful | virtual game nights, retro gaming socials, indie game jams, icebreakers | High |
+| T | Playful & Events | Comic Trivia | brutal | pub trivia nights, live quiz shows, classroom/club competitions, Q&A games | High |
+| U | Playful & Events | Retro Check | poster | 90s nostalgia festivals, music-fest lineups, indie market pop-ups, event briefs | High |
+| V | Playful & Events | Squiggle Pop | campaign | music & arts festival planners, creative summits, youth brand activations | High |
+| W | Playful & Events | Mint Bunting | scrapbook | college orientation weeks, student-org event plans, campus festivals | High |
+| ED1 | Education & Research | Blueprint Math | playful | math & STEM classes, problem-solving workshops, classroom explainers | High |
+| ED2 | Education & Research | Blackboard Chalk | scrapbook | physics/math lectures, student group projects, chalk-talk seminars | High |
+| ED3 | Education & Research | Science Cloud | seminar | science-fair projects, biology/chemistry talks, STEM outreach decks | High |
+| ED4 | Education & Research | Lab Binder | scrapbook | lab reports, undergraduate research, methodology walkthroughs | High |
+| ED5 | Education & Research | Halftone Thesis | editorial | thesis defenses, capstone briefings, literature reviews | Very High |
+| ED6 | Education & Research | Chevron Research | diagonal | formal research proposals, engineering studies, policy briefs | Very High |
+| ED7 | Education & Research | Crimson Scholar | minimal | humanities & education research, grant proposals, academic symposiums | Very High |
+| ED8 | Education & Research | Faceted Defense | diagonal | doctoral/master's thesis defenses, university senate decks | Very High |
+| ED9 | Education & Research | Midnight Wave | noir | academic conferences, AI/data-science keynotes, research showcases | Very High |
+| ED10 | Education & Research | Cobalt Report | campaign | student group reports, competition pitches, illustrated briefs | High |
+| ED11 | Education & Research | Chalkboard Line | noir | ELA/literature lessons, research-strategy workshops, study decks | High |
+| ED12 | Education & Research | Sketchpad Research | scrapbook | student inquiry projects, classroom workshops, academic reports | High |
+| CE1 | Creative & Editorial | Terracotta Atelier | editorial | interior design briefs, architectural studios, craft brand books | Very High |
+| CE2 | Creative & Editorial | Safety Orange Swiss | editorial-block | creative director portfolios, brand & digital agency credentials | Very High |
+| CE3 | Creative & Editorial | Lime Zine | brutal | editorial design manifestos, studio methodology decks, workshops | High |
+| CE4 | Creative & Editorial | Liquid Chrome | noir | industrial design briefs, luxury hardware launches, dark brand decks | Very High |
+| CE5 | Creative & Editorial | Torn Cerulean | scrapbook | creative project kickoffs, publishing decks, studio storytelling | High |
+| CE6 | Creative & Editorial | Burgundy Brief | editorial | agency creative briefs, campaign kickoffs, studio moodboards | High |
+| CE7 | Creative & Editorial | Putty Pixel | minimal | graphic design portfolios, art-direction lookbooks, studio reels | Very High |
+| CE8 | Creative & Editorial | Archival Folder | scrapbook | magazine editorial calendars, publishing pitches, brand archives | High |
+| CE9 | Creative & Editorial | Signal Agency | campaign | advertising & branding agency pitches, studio credentials | Very High |
+| CE10 | Creative & Editorial | Velvet Folio | editorial | high-fashion creative director portfolios, luxury lookbooks | Very High |
+| MS1 | Marketing & Sales | Obsidian Amber | noir | quarterly sales & marketing reports, executive campaign reviews | Very High |
+| MS2 | Marketing & Sales | Blush Mint Pitch | campaign | digital marketing agency pitches, SEO/paid-media proposals | High |
+| MS3 | Marketing & Sales | Bento Social | playful | social-media marketing strategies, creator/influencer pitches | High |
+| MS4 | Marketing & Sales | Plum Chartreuse | campaign | B2B sales strategies, fintech/SaaS GTM plans, KPI decks | Very High |
+| MS5 | Marketing & Sales | Ink Knockout | editorial | indie brand sales decks, punchy positioning narratives | High |
 
 Detailed selection guidance lives in:
 
@@ -152,18 +189,24 @@ Slides-maker/
 |  `- theme-selector.md
 |- styles/
 |  |- README.md
-|  `- General/
-|     |- previews/
-|     |- bauhaus-geometry.md
-|     |- cobalt-volt.md
-|     |- diagonal-cobalt.md
-|     |- grid-doodle.md
-|     |- marine-marigold.md
-|     |- memphis-pop.md
-|     |- neo-brutalism.md
-|     |- noir-ribbon.md
-|     |- risograph-print.md
-|     `- seminar-geometric.md
+|  |- General/
+|  |  |- previews/
+|  |  |- bauhaus-geometry.md
+|  |  |- cobalt-volt.md
+|  |  |- diagonal-cobalt.md
+|  |  |- grid-doodle.md
+|  |  |- marine-marigold.md
+|  |  |- memphis-pop.md
+|  |  |- neo-brutalism.md
+|  |  |- noir-ribbon.md
+|  |  |- risograph-print.md
+|  |  `- seminar-geometric.md
+|  |- Business-Finance/
+|  |- Tech-Startup/
+|  |- Creative-Editorial/
+|  |- Education-Research/
+|  |- Marketing-Sales/
+|  `- Playful-Events/
 |- scripts/
 |  |- render_slides.mjs
 |  |- export_ppt.mjs

@@ -130,8 +130,15 @@ Page Number:          14px
 - **Horizontal Timeline:** 4–5 clean columns separated by a single `1px` top hairline, cobalt sequence numbers (`01`–`05` ONLY for genuinely ordered chronological milestones), bold milestone title, concise description.
 - **Data Charts (Inline SVG):** Flat stacked area, vertical/horizontal bars, and multi-line charts using `#1a5fd0` / `#4d94ff` (primary), `#1f7a86` / `#5ec4d1` (secondary), and `#cbd5e1` (tertiary) with clean gridlines and `16px+` axis labels.
 
+## Image Treatment
+
+- **Photo Density Tier — Moderate:** Even when the user provides no images (unless they explicitly opt out), proactively source 2–4 crisp, non-watermarked architectural, corporate, or executive portrait photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Frame:** Strictly flat matte `0px`-radius rectangular crop (`object-fit: cover`), zero borders, zero drop shadows, zero gradients, and zero paper grain.
+- **Placement:** Works best as a razor-sharp 40%–50% split column or clean rectangular inset on `#ffffff` or `#1c1d20` surfaces, keeping diagonal cobalt wedges clear of the photo subject. Use `object-fit: contain` on a clean white/obsidian panel for product UI screenshots, charts, or logos.
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `SD1` / `SD2`:** No warm cream + terracotta; no dark terminal + acid green. Use institutional cobalt `#1a5fd0` + obsidian `#1c1d20` + crisp white `#ffffff`.
 - **No `SD3` (Reflexive Dividers):** Do not put thin horizontal lines between every stacked list item, agenda row, or highlight block — use generous vertical spacing and typographic contrast instead.
 - **No `SD4` / `SD5`:** No tracked monospace eyebrows above every block; no single colored word inside headlines for artificial emphasis.

@@ -1,0 +1,17 @@
+# General Theme (`./styles/General/`)
+
+- **Inline Chat Widget (Preferred in Antigravity):** `./styles/General/previews/gallery_widget.html`
+- **Combined Visual Comparison Sheet:** `./styles/General/previews/gallery.jpg`
+
+| Style Name | Spec File | Preview Image | Visual Description | Best For |
+|---|---|---|---|---|
+| **Risograph Print** | `./styles/General/risograph-print.md` | `./styles/General/previews/risograph-print.jpg` | Strict two-ink multiply overprint, 2-3px registration shift, tactile workshop print energy | Creative proposals, indie brands, launch teasers, event promos |
+| **Bauhaus Geometry** | `./styles/General/bauhaus-geometry.md` | `./styles/General/previews/bauhaus-geometry.jpg` | Flat architectural geometry, cool stone + Bauhaus cobalt + ochre, modernist poster clarity | Architecture, design talks, product frameworks, reports, conference decks |
+| **Neo Brutalism** | `./styles/General/neo-brutalism.md` | `./styles/General/previews/neo-brutalism.jpg` | High-contrast newsprint + signal yellow/vermilion/cobalt blocks, 3px borders, zero-blur hard shadows | Startup pitches, product launches, bold opinionated manifestos |
+| **Memphis Pop** | `./styles/General/memphis-pop.md` | `./styles/General/previews/memphis-pop.jpg` | Bright opaque geometric collisions, crisp outlines, cheerful Fredoka + Outfit energy | Entertainment, education, social campaigns, kids, festival content |
+| **Diagonal Cobalt** | `./styles/General/diagonal-cobalt.md` | `./styles/General/previews/diagonal-cobalt.jpg` | Flat matte tri-tone (obsidian, pure white, institutional cobalt) with razor-sharp 45-degree diagonal corner blocks | Executive finance reports, board decks, quarterly reviews, data-driven briefings |
+| **Seminar Geometric** | `./styles/General/seminar-geometric.md` | `./styles/General/previews/seminar-geometric.jpg` | Four-surface flat matte Bauhaus-retro palette (charcoal, ivory, plum, cerulean) + electric tangerine geometric vector bursts and borderless rounded panels | Research seminars, academic symposiums, methodology walkthroughs, design talks |
+| **Noir Ribbon** | `./styles/General/noir-ribbon.md` | `./styles/General/previews/noir-ribbon.jpg` | Dark matte charcoal monochrome canvas, airy Sora + Manrope type, 5×2 dot matrix, and one grainy stippled chromatic ribbon | Creative studio credentials, dark-mode pitch decks, agency proposals, brand portfolios |
+| **Grid Doodle** | `./styles/General/grid-doodle.md` | `./styles/General/previews/grid-doodle.jpg` | Crisp white graph-paper notebook canvas, multicolor offset-stroked perimeter blobs, black-bordered pill bars & taped sticky notes | Creative workshops, student/team project kickoffs, brainstorms, educational decks |
+| **Cobalt Volt** | `./styles/General/cobalt-volt.md` | `./styles/General/previews/cobalt-volt.jpg` | Royal cobalt blue canvas, tight-tracked DM Sans headlines, electric volt chartreuse vector accents (stacked ellipses, scribble underlines, checkerboards) & white UI pills | Marketing strategy decks, growth agency pitches, SaaS GTM plans, brand positioning |
+| **Marine Marigold** | `./styles/General/marine-marigold.md` | `./styles/General/previews/marine-marigold.jpg` | Stark zero-ornament Swiss color-blocking in deep marine navy + marigold amber, heavy Montserrat grotesk headlines, razor-sharp 0px split screens | Creative briefs, fashion/editorial lookbooks, brand direction decks, agency credentials |

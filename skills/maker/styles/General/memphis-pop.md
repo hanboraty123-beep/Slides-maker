@@ -137,8 +137,15 @@ Keep perimeter Memphis motifs crisp, outlined, and positioned outside primary te
 - List markers: varied outlined geometric shapes (circle, square, triangle) — never checkmarks inside soft pastel circles (`K14`).
 - Divider: crisp SVG zigzag or squiggle.
 
+## Image Treatment
+
+- **Photo Density Tier — Moderate:** Even when the user provides no images (unless they explicitly opt out), proactively source 2–3 vibrant, non-watermarked event, lifestyle, or product photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Frame:** Crisp `2.5px solid #1d1d1f` outline with hard `5px 5px 0 #1d1d1f` offset shadow, sharp `0px` rectangular or bold `50%` circular crop (`object-fit: cover`), zero blur shadow.
+- **Playful energy:** Keep photography bright and full-color; subtle tilt (`-1.5deg` to `1.5deg`) is allowed on 1 accent photo per slide. Keep perimeter zigzags/shapes outside the photo subject so faces and key details stay unobstructed.
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `T1` / `SD4`:** Never use `Inter` or tracked ALL-CAPS `Space Mono` eyebrows.
 - **No `K3` / `K4` / `K14`:** Zero glassmorphism, zero colored left-border stripes, zero pastel checkmark circles.
 - **No `SD6`:** Reserve `01 / 02 / 03` strictly for actual schedules, steps, or countdowns.

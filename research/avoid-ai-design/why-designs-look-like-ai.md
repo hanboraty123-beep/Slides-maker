@@ -71,3 +71,4 @@ Passing an automated anti-slop scanner is **necessary but not sufficient**. A re
 2. **Coherent** — type, palette, layout, and one signature detail reinforce each other (spend boldness in *one* place).
 3. **Not a second-order default** — ask *"Would I have arrived here for any similar topic?"* If yes, revise.
 4. **Consistent** — shares one locked token contract across every page/slide.
+5. **Domain-Alive (No Bare Geometric Placeholders)** — never strip recognizable domain visuals (e.g., coins, piggy banks, safes, stock charts for Finance; basketball seams, hoops, soccer pentagons, pitch markings, shuttlecocks, chess pieces for Sports) down to empty colored circles or generic KPI boxes, and never reuse the same stock photo across multiple thumbnails or slides.

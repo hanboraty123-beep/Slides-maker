@@ -98,8 +98,15 @@ Page Number:          14px
 - **Separate agenda items, case studies, and vision/mission blocks with generous whitespace and typographic contrast — NOT reflexive hairline divider lines (`SD3`).**
 - Keep all primary text inside `.main-frame` (`y = 108px` to `804px`) with `chrome=none` by default.
 
+## Image Treatment
+
+- **Photo Density Tier — Moderate:** Even when the user provides no images (unless they explicitly opt out), proactively source 2–4 high-contrast monochrome/moody architectural, studio, or portrait photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Frame:** Sharp-cornered `0px`-radius frames (`overflow: hidden`, `object-fit: cover`, zero border, zero drop shadow) that can cleanly overlap the edge of the grainy chromatic ribbon for layered depth.
+- **Monochrome gallery rule:** Apply high-contrast black-and-white treatment (`filter: grayscale(100%) contrast(1.12)`) to editorial, architectural, and portrait photography so the single stippled ribbon carries all chromatic energy. Preserve true color only for user-provided brand logos or UI screenshots where color carries essential meaning.
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `SD2` (Dark Console):** No acid green/cyan terminal chrome, no monospace labels (`SD4`), no grid overlays.
 - **No `SD3` (Reflexive Hairline Dividers):** Never stamp thin grey `1px` rules under every agenda item or stacked point — let open dark negative space and gold `▶` markers separate items cleanly.
 - **No `C11` (Blurred Glow Orbs):** Keep the ribbon sharp-edged with crisp risograph-style grain — never blur it into an ambient SaaS glow blob.

@@ -180,8 +180,16 @@ Required: offset secondary ink layers `2-3px` toward the lower right to mimic dr
 - List bullets: `5x5px` solid `ink-a` squares.
 - Divider: `2px` solid `ink-b` rule.
 
+## Image Treatment
+
+- **Photo Density Tier — Light (Curated Accent):** Even when the user provides no images (unless they explicitly opt out), proactively source 1–2 curated, non-watermarked editorial or craft photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Frame:** Sharp `0px` corners, `2px solid var(--ink-b)` outline, subtle registration offset shadow (`5px 5px 0 rgba(184, 37, 76, 0.24)`), `object-fit: cover`.
+- **Print integration:** For editorial photography, apply high-contrast monochrome print treatment (`filter: grayscale(100%) contrast(1.15); mix-blend-mode: multiply;`) over `--paper` or a light single-ink wash so photos feel riso-printed rather than glossy digital stock.
+- **True-color exceptions:** For user-provided UI screenshots, diagrams, or logos where color carries meaning, keep true colors inside a crisp `--paper` frame with `2px` `--ink-b` border and `object-fit: contain`.
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `T1` / `T2`:** Never fall back to `Inter` or `Space Grotesk`.
 - **No `K2` / `K3` / `K4`:** Never use glassmorphism (`backdrop-filter`), identical rounded ghost cards, or colored left-border stripes.
 - **No `SD6`:** Use `01 / 02 / 03` only for real sequences or print edition numbers, never as filler on unordered points.

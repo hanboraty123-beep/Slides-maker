@@ -144,8 +144,15 @@ The display title should function as structural architecture. Do not color a sin
 - Divider: `2px` solid charcoal rule, horizontal or angled.
 - Page number: `JetBrains Mono` `14px` in `#46484c`.
 
+## Image Treatment
+
+- **Photo Density Tier — Light (Curated Accent):** Even when the user provides no images (unless they explicitly opt out), proactively source 1–2 curated, non-watermarked architectural or design-object photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Frame:** Strictly geometric crops only — sharp `0px`-radius rectangles or pure `50%` circles (`object-fit: cover`), zero border or crisp `2px solid #18181a`, zero drop shadow, zero blur.
+- **Composition:** Anchor photos against opaque cobalt (`#1b4b8a`) or ochre (`#c98a18`) geometric blocks using clean `z-index` overlap; optional high-contrast monochrome (`filter: grayscale(100%) contrast(1.12)`) for archival/editorial subjects, or crisp true color for product/UI visuals (`object-fit: contain` for screenshots/logos).
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `SD1`:** Do not revert to warm cream + rust + sand; keep Bauhaus cobalt `#1b4b8a` and ochre `#c98a18` on cool stone `#efeee9`.
 - **No `SD6`:** Never number non-sequential geometric blocks with `01 / 02 / 03`.
 - **No `K3` / `K4`:** No glassmorphism (`backdrop-filter`), no soft shadows, no colored left-border accent stripes.

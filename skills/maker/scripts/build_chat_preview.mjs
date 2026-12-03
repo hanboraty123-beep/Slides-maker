@@ -17,6 +17,57 @@ function extractTitle(html, fallback) {
   return m ? m[1].trim() : fallback;
 }
 
+const MIME_BY_EXT = {
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".svg": "image/svg+xml",
+  ".avif": "image/avif",
+};
+
+function isRemoteOrDataUrl(url) {
+  return /^(?:https?:|data:|blob:|mailto:|tel:|#|\/\/)/i.test(url.trim());
+}
+
+async function toDataUri(rawRef, baseDir) {
+  const cleaned = rawRef.trim().split(/[?#]/)[0];
+  if (!cleaned || isRemoteOrDataUrl(cleaned)) return null;
+  const ext = path.extname(cleaned).toLowerCase();
+  const mime = MIME_BY_EXT[ext];
+  if (!mime) return null;
+  const resolved = path.resolve(baseDir, decodeURIComponent(cleaned));
+  try {
+    const buf = await fs.readFile(resolved);
+    return `data:${mime};base64,${buf.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
+async function inlineLocalImages(html, baseDir) {
+  const imgRegex = /(<img\b[^>]*?\bsrc=)(["'])([^"']+)\2/gi;
+  let result = html;
+  const imgMatches = [...html.matchAll(imgRegex)];
+  for (const m of imgMatches) {
+    const dataUri = await toDataUri(m[3], baseDir);
+    if (dataUri) {
+      result = result.replace(m[0], `${m[1]}${m[2]}${dataUri}${m[2]}`);
+    }
+  }
+
+  const cssUrlRegex = /url\((['"]?)([^)'"]+)\1\)/gi;
+  const cssMatches = [...result.matchAll(cssUrlRegex)];
+  for (const m of cssMatches) {
+    const dataUri = await toDataUri(m[2], baseDir);
+    if (dataUri) {
+      result = result.replace(m[0], `url("${dataUri}")`);
+    }
+  }
+  return result;
+}
+
 async function main() {
   const { input, output } = parseArgs(process.argv);
   const inputDir = path.resolve(input);
@@ -32,7 +83,8 @@ async function main() {
 
   const slides = [];
   for (const file of slideFiles) {
-    const html = await fs.readFile(path.join(inputDir, file), "utf8");
+    const rawHtml = await fs.readFile(path.join(inputDir, file), "utf8");
+    const html = await inlineLocalImages(rawHtml, inputDir);
     slides.push({
       title: extractTitle(html, file.replace(/\.html$/i, "")),
       html,

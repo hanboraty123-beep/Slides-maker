@@ -17,6 +17,9 @@
 - [Point two]
 - [Point three]
 
+## Image (Optional)
+- [Local path e.g. `./inputs/product.png`, OR brief internet photo request e.g. `Find photo: modern solar farm at dusk`]
+
 # Page 3
 ## Title
 [Comparison or key argument]

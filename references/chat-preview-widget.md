@@ -7,7 +7,7 @@ Provide an interactive 16:9 slide viewer when delivering HTML decks:
 
 ## Key Rules (`generative_ui`)
 1. Always create the artifact via `write_file` with `ArtifactMetadata` (never only via shell script).
-2. Embed each slide's HTML inside `<script id="slides-data" type="application/json">` (escaping `</` as `<\/`) and render via `<iframe id="slide-frame" sandbox="allow-same-origin">` using `frame.srcdoc` (never `src="file://..."`).
+2. Embed each slide's HTML inside `<script id="slides-data" type="application/json">` (escaping `</` as `<\/`) and render via `<iframe id="slide-frame" sandbox="allow-same-origin">` using `frame.srcdoc` (never `src="file://..."`). If slides reference local images (e.g., `./assets/photo.jpg`), inline them as base64 `data:` URIs inside the preview copy (done automatically by `scripts/build_chat_preview.mjs`) because `srcdoc` iframes cannot resolve relative file paths.
 3. Scale the native `1600x900` iframe responsively via `ResizeObserver` (`scale = stage.clientWidth / 1600`; `stage.style.height = Math.round(900 * scale) + 'px'`).
 4. Keep inline height `<= 450px`: flush layout (`bg-transparent p-0 m-0`), single compact Prev/Next/dots bar, semantic tokens (`--foreground`, `--muted-foreground`, `--card`, `--card-border`, `--primary`), no `100vh`/`h-screen`, no `height` attribute on `<agent-embed>`.
 

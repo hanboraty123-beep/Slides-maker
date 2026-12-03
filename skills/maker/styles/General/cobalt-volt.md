@@ -86,8 +86,15 @@ Page Number:      14px
 - **Interior rhythm:** Asymmetric 2-column splits pairing outlined callout boxes + stacked white pill rows against large stepped visual frames, charts, or bold KPI callouts.
 - Keep all primary content inside `.main-frame` (`y = 108px` to `804px`) with `chrome=none` by default.
 
+## Image Treatment
+
+- **Photo Density Tier — Moderate:** Even when the user provides no images (unless they explicitly opt out), proactively source 2–4 crisp, non-watermarked digital-product, agency, or campaign photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Frame:** Large rounded visual frames (`border-radius: 28px`, `overflow: hidden`, `object-fit: cover`, zero blur shadow) optionally edged with a crisp `1px solid rgba(255, 255, 255, 0.42)` border or anchored by a single overlapping `#d9e826` volt arrow/tag badge.
+- **Color & clarity:** Keep vibrant full-color campaign, product, or team photography; use `object-fit: contain` on a clean `#f4f6fa` panel for UI screenshots or logos. Never place blurred glow halos behind image frames.
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `C11` (Blurred Glow Orbs):** Keep all volt chartreuse accents crisp vector geometry (ellipses, scribble paths, checkerboards) — never blurred bokeh blobs.
 - **No `K3` (Glassmorphism):** Outlined translucent panels must never use `backdrop-filter: blur(...)` or heavy drop shadows.
 - **No `SD3` / `SD4`:** Separate content with pill containers, whitespace, and scribble anchors — never reflexive hairline dividers or ALL-CAPS monospace eyebrows.

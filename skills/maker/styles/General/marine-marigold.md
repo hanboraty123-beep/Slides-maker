@@ -84,8 +84,15 @@ Page Number:      14px
 - **Zero-box discipline:** Never wrap text in rounded cards or bordered boxes. Separate columns with strict alignment and generous negative space.
 - Keep all primary content inside `.main-frame` (`y = 108px` to `804px`) with `chrome=none` by default.
 
+## Image Treatment
+
+- **Photo Density Tier — Moderate:** Even when the user provides no images (unless they explicitly opt out), proactively source 2–4 bold, non-watermarked editorial, fashion, or brand-direction photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Frame:** Razor-sharp `0px`-radius full-bleed split-screen panels (`width: 38%–50%`, full slide height) or flush Swiss-grid blocks (`object-fit: cover`), with strictly zero borders, zero drop shadows, zero rounded corners, and zero decorative overlays.
+- **Editorial tone:** Pair high-contrast editorial color or crisp monochrome photography directly against flat `#003b73` marine navy or `#fdb813` marigold blocks; use `object-fit: contain` on a solid flat block only when displaying logos or UI screenshots.
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `SD2` / `SD4`:** Not a dark developer console — zero monospace labels, zero terminal grids, zero neon cyan/green.
 - **No `SD3` (Reflexive Hairline Dividers):** Never stamp `1px` rules between items or columns; color-block edges and whitespace do all structural work.
 - **No `K2` / `K3` / `K4`:** Zero rounded cards, zero glassmorphism, zero left-border accent stripes.

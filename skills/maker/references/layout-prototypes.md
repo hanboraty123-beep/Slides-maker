@@ -53,6 +53,40 @@ The executable mapping lives in the shared slide engine manifest, while this doc
 | Grid Doodle (`scrapbook`) | `cover-doodle-notebook` | Graph-paper notebook cover framed by offset-stroked color blobs + ink-bordered pill/sticky notes |
 | Cobalt Volt (`campaign`) | `cover-cobalt-volt` | Royal cobalt asymmetric cover + stacked volt ellipses, scribble underline & cool-white pill notes |
 | Marine Marigold (`editorial-block`) | `cover-marine-marigold` | Deep marine navy cover + monolithic marigold headline & sharp 0px marigold vertical split |
+| Marquee Game Night (`playful`) | `cover-marquee-stage` | Deep obsidian stage cover + crimson stroked title, gold-trimmed beveled ribbon plaque & marquee bulb arrows |
+| Carnival Storybook (`playful`) | `cover-carnival-storybook` | Open warm-cream cover + centered bouncy DynaPuff title above flat borderless fairground horizon illustrations |
+| Pixel Arcade (`playful`) | `cover-pixel-arcade` | Daytime 16-bit sky cover + top-left heart HP HUD, centered Silkscreen title, white pill badge & pixel grass/earth strip |
+| Comic Trivia (`brutal`) | `cover-comic-trivia` | Flat periwinkle cover + giant white comic speech bubble, coral shadowed title & wavy yellow CTA sticker pill |
+| Retro Check (`poster`) | `cover-retro-check` | Butter-cream wavy checkerboard cover + stacked coral/teal outlined slab titles, marigold ribbon & die-cut 90s stickers |
+| Squiggle Pop (`campaign`) | `cover-squiggle-pop` | Royal cobalt cover + black-shadowed tubular corner squiggles, pink asterisk & right-aligned scalloped yellow title slab |
+| Mint Bunting (`scrapbook`) | `cover-mint-bunting` | Pastel mint wavy checkerboard cover + top oval badge, white ink-outlined banner + hanging scroll & yellow pennant bunting |
+| Blueprint Math (`playful`) | `cover-blueprint-math` | Gridded cobalt-navy cover + centered sunny-yellow DynaPuff title, angled white subtitle strip & corner STEM vectors |
+| Blackboard Chalk (`scrapbook`) | `cover-blackboard-chalk` | Matte slate chalkboard cover + centered Permanent Marker title, chalk brush underline & corner 3D geometry/equations |
+| Science Cloud (`seminar`) | `cover-science-cloud` | Deep slate-navy cover + bold white Montserrat title, golden presenter pill & bottom undulating ice-blue lab cloud horizon |
+| Lab Binder (`scrapbook`) | `cover-lab-binder` | Off-white cover + tilted central steel-blue perforated binder sheet framed by four mint-halo outlined lab icons |
+| Halftone Thesis (`editorial`) | `cover-halftone-thesis` | Cool off-white cover + monumental 2-line navy Anton title bridged by tilted steel-blue ribbon & flanking halftone dots |
+| Chevron Research (`diagonal`) | `cover-chevron-research` | Pure white cover + centered light/extra-bold Poppins title inside symmetrical royal-blue wedge & orange diamond corners |
+| Crimson Scholar (`minimal`) | `cover-crimson-scholar` | Pure white asymmetric split + crimson pill & heavy/light title left, stepped L-shaped rounded photo silhouette right |
+| Faceted Defense (`diagonal`) | `cover-faceted-defense` | Faceted white/ice-grey cover + left layered Prussian-navy diagonal slabs, right Oswald title & golden-yellow presenter pill |
+| Midnight Wave (`noir`) | `cover-midnight-wave` | Deep slate-navy left-aligned conference cover + sculptural mint-to-coral tube wave rising across bottom-right |
+| Cobalt Report (`campaign`) | `cover-cobalt-report` | Vibrant cobalt cover + bottom-left white pill & Archivo Black title balanced by ink-outlined yellow/tangerine illustrations |
+| Chalkboard Line (`noir`) | `cover-chalkboard-line` | Matte charcoal 50/50 split + left multicolor monoline research collage, right blush-pink Montserrat title & yellow subtitle |
+| Sketchpad Research (`scrapbook`) | `cover-sketchpad-research` | Mint-tinted graph-paper cover + centered Alfa Slab One title & credits framed by continuous-line doodles & dashed arrows |
+| Terracotta Atelier (`editorial`) | `cover-terracotta-atelier` | Warm cream cover + centered wide terracotta Montserrat title over forest-green architectural linework & stepped block cutout |
+| Safety Orange Swiss (`editorial-block`) | `cover-safety-orange-swiss` | Alabaster Swiss split + left two-tone black/orange Anton title & right editorial portrait backed by full-height safety-orange slab |
+| Lime Zine (`brutal`) | `cover-lime-zine` | 50/50 white/jet-black split + left Space Grotesk title with tilted pastel-lime stickers & right duotone editorial vector collage |
+| Liquid Chrome (`noir`) | `cover-liquid-chrome` | Void-black left-aligned monumental Space Grotesk cover + sculptural metallic chrome photography filling right half |
+| Torn Cerulean (`scrapbook`) | `cover-torn-cerulean` | Ripped powder-blue paper sheet over white + left navy Fredoka title, right circular torn-matted photo & bottom torn blue peaks |
+| Burgundy Brief (`editorial`) | `cover-burgundy-brief` | 38/62 oatmeal/burgundy split + left clipped Polaroid workshop stack & right Pacifico + Cormorant Garamond title with gold starbursts |
+| Putty Pixel (`minimal`) | `cover-putty-pixel` | Full-bleed B&W editorial portrait cover + giant centered acid-lime script & crisp 4-corner micro credits |
+| Archival Folder (`scrapbook`) | `cover-archival-folder` | Sage-grey desk + layered manila/crimson tabbed folders, paperclipped Polaroid hero photo, sage starbursts & graph-paper subtitle strip |
+| Signal Agency (`campaign`) | `cover-signal-agency` | Concrete off-white split + left monumental black Anton title & script subhead, right red-shadowed studio photo & signal-red splatters |
+| Velvet Folio (`editorial`) | `cover-velvet-folio` | Deep crimson velvet cover + edge-to-edge light Cormorant Garamond serif title, bottom-left 3-up square contact strip & italic caption |
+| Obsidian Amber (`noir`) | `cover-obsidian-amber` | Deep obsidian cover + centered white/tangerine Montserrat title, white CTA pill, bottom white arc B&W architecture & halftone dots |
+| Blush Mint Pitch (`campaign`) | `cover-blush-mint-pitch` | Top flat-lay desk photo strip + lower faint-grid split pairing sketchy easel/chart doodles left with two-tone pink/charcoal title right |
+| Bento Social (`playful`) | `cover-bento-social` | 1.5px black 3-zone Bento cover: cream title cell left, butter-yellow pop-social graphic right, blush-pink footer with hot-magenta badge |
+| Plum Chartreuse (`campaign`) | `cover-plum-chartreuse` | Faint-grid white cover with lavender corner arcs + left plum typographic stack & right flat lavender/chartreuse analytics graphic |
+| Ink Knockout (`editorial`) | `cover-ink-knockout` | Warm off-white monochrome cover + centered solid-black knockout DynaPuff title slabs, inverted presenter pill & right-edge ink line art |
 
 **Cover whitespace rule**: the last direct live child of `.layout-root` must have its `bottom` >= 60% of `.main-frame` height. Covers that leave the lower 40% completely empty are considered a layout failure.
 

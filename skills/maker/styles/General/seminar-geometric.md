@@ -108,8 +108,15 @@ Page Number:          14px
 - **Separate items with generous whitespace, geometric markers, and typographic contrast — NOT reflexive hairline divider lines (`SD3`).**
 - Keep each slide focused on one clear visual anchor (either a bold geometric vector composition OR a solid rounded content panel — never both competing in the same reading zone).
 
+## Image Treatment
+
+- **Photo Density Tier — Light (Curated Accent):** Even when the user provides no images (unless they explicitly opt out), proactively source 1–2 curated, non-watermarked field, lab, or speaker photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Light Photo Accent (Auto-Sourced When None Provided):** Include 1–2 curated, non-watermarked real-world photos (e.g., field photos, team portraits, or product proof saved locally in `./outputs/html/assets/`) even when the user provides none so decks feel grounded rather than purely vector-generated.
+- **Frame:** When photography is included, crop it inside a borderless rounded container (`border-radius: 36px`, `overflow: hidden`, `object-fit: cover`, zero border, zero drop shadow) matching the style's signature panel geometry. Keep text strictly on the opposite solid surface, never overlaid on busy photo regions.
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `SD1`:** Never swap the bold 4-surface Bauhaus-retro palette for muted cream + terracotta + serif.
 - **No `SD3`:** Never stamp thin `1px` horizontal divider rules between stacked bullet points, objectives, or comparison items — separate with spacing and bold subheads instead.
 - **No `SD4` / `SD5` / `SD6`:** No tracked ALL-CAPS monospace eyebrows, no single colored word inside headlines, and no decorative `01 / 02 / 03` numerals on unordered lists.
@@ -119,7 +126,7 @@ Page Number:          14px
 ## Prohibited Elements
 
 - gradients, drop shadows, blur, or glowing orbs
-- photography or 3D renders
+- unrequested stock photography or 3D renders
 - paper grain or organic scrapbook textures
 - `Inter`, serif fonts, or monospace micro-labels
 - emoji or thin-stroke clip-art icons

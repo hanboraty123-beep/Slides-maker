@@ -91,8 +91,15 @@ Page Number:      14px
 - **Interior rhythm:** Alternate between numbered pill agendas (left doodle icon + right stacked colored pills), taped sticky-note 2×3 or 3-column data grids, and clean open-grid synthesis slides.
 - Keep all primary content inside `.main-frame` (`y = 108px` to `804px`) with `chrome=none` by default.
 
+## Image Treatment
+
+- **Photo Density Tier — Moderate:** Even when the user provides no images (unless they explicitly opt out), proactively source 2–3 bright, non-watermarked workshop, team, or project photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Taped notebook frames (rectangular photos / screenshots):** Place inside a `#ffffff` matted frame with `2.5px solid #111111` ink border, `8px–10px` white inner padding, and an angled tangerine `#ff8c38` corner tape strip (zero blurred shadow).
+- **Circular avatar / spotlight frames:** Use `border-radius: 50%` (`object-fit: cover; object-position: center 20%`) with a crisp `3px` solid colored ring (`#00b8ec`, `#ff8c38`, or `#a7d86e`) for team portraits or project highlights. Keep full-color, bright photography.
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `SD1` / `SD2`:** Never drift into warm-cream terracotta editorial or dark console layouts.
 - **No `SD3` (Reflexive Hairline Dividers):** Separate notes via bounded sticky-note/pill shapes or generous graph-paper whitespace — never stamp `1px` grey divider lines.
 - **No `SD4` (Template Chrome):** Never use tracked-out ALL-CAPS monospace eyebrows or internal layout IDs.

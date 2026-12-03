@@ -32,6 +32,11 @@ If rendering tools are available, inspect the rendered result rather than trusti
 - Decorative dividers, rules, and accent lines do not visually collide with nearby text.
 - On geometry-sensitive slides, box sizes, connector positions, and relative layout proportions still match the intended structure.
 - If the slide is exported, the HTML view, rendered PNG, and final PPT page still present the same geometry without visible stretching.
+- If the slide includes images (user-provided or internet-sourced):
+  - Every `<img>` resolves locally from `./assets/` (no broken hotlinks, no watermarks, `naturalWidth > 0`).
+  - Photos use `object-fit: cover` without stretching or slicing off faces; logos/UI screenshots use `object-fit: contain`.
+  - Framing, corners, borders, shadows, and color treatment strictly obey the chosen style's `## Image Treatment` section in `styles/<Theme>/<style-name>.md`.
+  - Live text stays legible (`>= 4.5:1` contrast) on solid style-native surfaces rather than colliding with busy photo regions.
 - Text remains the first readable layer; diagrams, boxes, ornaments, and background graphics must not collapse into the copy.
 
 ## Failure Handling

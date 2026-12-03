@@ -25,11 +25,38 @@ async function listHtmlSlides(dir) {
 
 async function ensureSlideExists(page, fileName) {
   await page.waitForFunction(() => document.readyState === "complete");
-  await page.evaluate(async () => {
+  const brokenImages = await page.evaluate(async () => {
     if (document.fonts?.ready) {
       await document.fonts.ready;
     }
+    const imgs = Array.from(document.querySelectorAll("img"));
+    await Promise.all(
+      imgs.map(async (img) => {
+        if (!img.complete) {
+          await new Promise((resolve) => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          });
+        }
+        if (typeof img.decode === "function") {
+          try {
+            await img.decode();
+          } catch {
+            // handled below via naturalWidth check
+          }
+        }
+      }),
+    );
+    return imgs
+      .filter((img) => img.naturalWidth === 0)
+      .map((img) => img.getAttribute("src") || "(missing src)");
   });
+
+  if (brokenImages.length > 0) {
+    throw new Error(
+      `Broken image(s) in ${fileName}: ${brokenImages.join(", ")}`,
+    );
+  }
 
   const slide = page.locator(".slide");
   const count = await slide.count();

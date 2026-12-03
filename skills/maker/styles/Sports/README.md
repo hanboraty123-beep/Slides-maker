@@ -1,0 +1,17 @@
+# Sports Theme (`./styles/Sports/`)
+
+- **Inline Chat Widget (Preferred in Antigravity):** `./styles/Sports/previews/gallery_widget.html`
+- **Combined Visual Comparison Sheet:** `./styles/Sports/previews/gallery.jpg`
+
+| Style Name | Spec File | Preview Image | Visual Description | Best For |
+|---|---|---|---|---|
+| **Varsity Doodle** | `./styles/Sports/varsity-doodle.md` | `./styles/Sports/previews/varsity-doodle.jpg` | Warm cream campus handbook framed by olive-brown ink doodles, dusty rose & pastel sky badges & chunky Fredoka type | Sports club orientations, intramural league signups, campus recreation decks |
+| **Indigo Athletics** | `./styles/Sports/indigo-athletics.md` | `./styles/Sports/previews/indigo-athletics.jpg` | Crisp white canvas with soft periwinkle sweeps, flat royal-indigo & crimson callout slabs, red asterisks & dot markers | Multi-sport programs, athletic department pitches, fitness brand decks |
+| **Sky Sticker League** | `./styles/Sports/sky-sticker-league.md` | `./styles/Sports/previews/sky-sticker-league.jpg` | Pastel sky-blue canvas with coral white-outlined sticker display type, white pill banner & scalloped cloud cards | Youth sports seminars, parenting & coaching workshops, junior league decks |
+| **Pitch Cobalt** | `./styles/Sports/pitch-cobalt.md` | `./styles/Sports/previews/pitch-cobalt.jpg` | Vibrant cobalt sky over curved pitch-green horizon, heavy Anton headlines, white viewfinder brackets & tilted ticket cards | Football/soccer presentations, matchday briefings, sports history decks |
+| **Hardcourt Orange** | `./styles/Sports/hardcourt-orange.md` | `./styles/Sports/previews/hardcourt-orange.jpg` | Alternating crisp white & vibrant basketball-orange canvases, heavy 4px black-bordered hero slab & massive Anton display | Basketball decks, streetball/tournament hype decks, athletic training clinics |
+| **Court Playbook** | `./styles/Sports/court-playbook.md` | `./styles/Sports/previews/court-playbook.jpg` | Warm cream vintage coaching playbook with espresso Fredoka display, hardwood court arcs & basketball-orange/gold chips | Basketball coaching clinics, team strategy playbooks, tournament schedules |
+| **Olive Pitch** | `./styles/Sports/olive-pitch.md` | `./styles/Sports/previews/olive-pitch.jpg` | Pale sage-cream club handbook with deep olive blocky Outfit headlines, stadium cobalt badges & arch-top photo frames | Soccer/football training academies, club profiles, match tactics decks |
+| **Baseline Court** | `./styles/Sports/baseline-court.md` | `./styles/Sports/previews/baseline-court.jpg` | Full-bleed overhead tennis court photography alternating sage green & steel blue with white baseline geometry & optic yellow ball | Tennis & racquet-sport decks, athletic brand campaigns, tournament sponsorships |
+| **Retro Shuttle** | `./styles/Sports/retro-shuttle.md` | `./styles/Sports/previews/retro-shuttle.jpg` | Warm retro beige canvas with tall moss-olive arches, cream starbursts, condensed Oswald titles & saddle-brown italic accents | Badminton & racquet club guides, retro athletic branding, rules & technique decks |
+| **Grandmaster Gambit** | `./styles/Sports/grandmaster-gambit.md` | `./styles/Sports/previews/grandmaster-gambit.jpg` | Alternating deep charcoal & crisp white spreads with angular golden-amber wedges, chessboard motifs & Space Grotesk display | Chess tournaments, esports/strategy clubs, competitive mind-sports briefings |

@@ -146,8 +146,15 @@ Use subtle rotation (`-1.5deg` to `1.5deg`) on at most `1-2` accent stickers per
 - Data slab: large opaque color block with `3px` border, hard shadow, and bold `Bricolage Grotesque` numeral.
 - Quote block: solid `#f7d633` yellow slab with `3px` full perimeter border — never a colored left-border stripe (`K4`).
 
+## Image Treatment
+
+- **Photo Density Tier — Light (Curated Accent):** Even when the user provides no images (unless they explicitly opt out), proactively source 1–2 curated, non-watermarked high-contrast street, product, or editorial photos locally in `./outputs/html/assets/` (unique photo per slide/thumbnail — never repeat the same stock photo).
+- **Frame:** Sharp `0px` corners, heavy `3px solid #141414` border, blur-free hard offset shadow (`6px 6px 0 #141414`), `object-fit: cover` (or `object-fit: contain` on `#ffffff` for UI screenshots/logos).
+- **Caption & color:** Keep photography crisp and high-contrast (`contrast(1.06)`); if a caption is needed, attach a flush solid `#f7d633` yellow or `#141414` ink strip along the bottom inside the `3px` frame. Never use rounded corners or soft drop shadows.
+
 ## Anti-AI Guardrails
 
+- **Domain-Alive Craft:** Preserve recognizable subject/domain visual props (authentic inline SVG illustrations + real topic-matched photography) instead of bare colored circles or generic KPI boxes, and never reuse the same photo across multiple slides or gallery thumbnails.
 - **No `T1` / `T2`:** Never use `Space Grotesk` or `Inter`.
 - **No `K2` / `K3` / `K4`:** No `rounded-2xl` soft-shadow cards, no glassmorphism, no colored left-border accent stripes.
 - **No `K12`:** Limit sticker tags to 1–2 meaningful anchors per slide; avoid decorative "New / Pro / Beta" chip clutter.
